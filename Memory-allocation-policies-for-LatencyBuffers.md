@@ -21,7 +21,7 @@ Bytes stored in total:
 
 For ProtoWIB superchunk an example is:
 
-```691362 x 4096 = 499968 x 5568 = 2831818752 Bytes```
+```691362 x 4096 = 499968 x 5664 = 2831818752 Bytes```
 
 ### Unaligned allocator
 If the `alignment_size` is zero, the LBs are allocated with `std::malloc`.
