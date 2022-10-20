@@ -17,7 +17,7 @@ For optimal performance, the LatencyBuffers should be memory aligned as default 
 
 Bytes stored in total:
 
-```N(element size multiple) x 4096(alignment size)  = M(LB capacity) x 5664(WIB2 superchunk size)```
+```N(alignment size multiplier) x 4096(alignment size)  = M(LB capacity) x 5664(WIB2 superchunk size)```
 
 For ProtoWIB superchunk an example is:
 
