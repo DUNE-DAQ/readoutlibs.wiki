@@ -19,7 +19,7 @@ Bytes stored in total:
 
 ```N(alignment size multiplier) x 4096(alignment size)  = M(LB capacity) x 5664(WIB2 superchunk size)```
 
-For ProtoWIB superchunk an example is:
+For WIB2 superchunk an example is:
 
 ```691362 x 4096 = 499968 x 5664 = 2831818752 Bytes```
 
