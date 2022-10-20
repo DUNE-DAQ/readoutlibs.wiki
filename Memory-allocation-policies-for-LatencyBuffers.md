@@ -1,3 +1,4 @@
+## LatencyBuffer configuration
 There are different memory allocation policies exist for the Folly queue based LatencyBuffer models:
 
 ```
