@@ -39,6 +39,9 @@ LBs can be allocated with the [Intel](https://www.intel.com/content/www/us/en/de
 
 Toggle the config `intrinsic_allocator` to use this allocation policy. Alignment size must be non zero.
 
+### Preallocation
+An LB preallocation can be triggered with the config option `preallocation`. In this case, via the construction of the latency buffer instance, the underlying buffer is filled up in order to force page-fault in the memory. 
+
 ### Configuration logic
 The full configuration logic can be seen on the [IterableQueueModel](https://github.com/DUNE-DAQ/readoutlibs/blob/4aeac0eb6fd618d4df8fa84b5e597bf0603d6b84/include/readoutlibs/models/detail/IterableQueueModel.hxx#L39) `allocate_memory` function.
 
