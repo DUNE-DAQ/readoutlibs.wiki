@@ -12,7 +12,7 @@ There are different memory allocation policies exist for the Folly queue based L
 },
 ```
 ### Alignment size
-LatencyBuffers are memory aligned. The default is 4kB. For the zero-copy recording feature, one must tune the LB capacity and stored type adapter sizes accordingly. Example:
+For optimal performance, the LatencyBuffers should be memory aligned as default with 4kB. For the zero-copy recording feature, one must tune the LB capacity and stored type adapter sizes accordingly. Example:
 
 Bytes stored in total:
 
