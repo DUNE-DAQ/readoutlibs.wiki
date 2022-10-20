@@ -56,8 +56,8 @@ The valid configurations are presented as follows:
 #ifdef WITH_LIBNUMA_SUPPORT
     records_ = static_cast<T*>(numa_alloc_onnode(sizeof(T) * size, numa_node));
 #else
-    throw GenericConfigurationError(ERS_HERE,
-                                    "NUMA allocation was requested but program was built without USE_LIBNUMA");
+    // error is thrown:
+    // "NUMA allocation was requested but program was built without USE_LIBNUMA");
 #endif
 ```
 
