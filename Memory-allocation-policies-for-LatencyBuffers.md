@@ -14,9 +14,10 @@ There are different memory allocation policies exist for the Folly queue based L
 ### Alignment size
 LatencyBuffers are memory aligned. The default is 4kB. For the zero-copy recording feature, one must tune the LB capacity and stored type adapter sizes accordingly. Example:
 Bytes stored in total:
-`N(element size multiple) x 4096(alignment size)  = M(LB capacity) x 5664(WIB2 superchunk size)`
+
+```N(element size multiple) x 4096(alignment size)  = M(LB capacity) x 5664(WIB2 superchunk size)```
 
 For ProtoWIB superchunk an example is:
-`691362 x 4096 = 499968 x 5568 = 2831818752 Bytes` 
+```691362 x 4096 = 499968 x 5568 = 2831818752 Bytes```
 
 
