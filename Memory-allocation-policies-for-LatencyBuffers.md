@@ -42,29 +42,31 @@ Toggle the config `intrinsic_allocator` to use this allocation policy. Alignment
 The full configuration logic can be seen on the [IterableQueueModel](https://github.com/DUNE-DAQ/readoutlibs/blob/4aeac0eb6fd618d4df8fa84b5e597bf0603d6b84/include/readoutlibs/models/detail/IterableQueueModel.hxx#L39) `allocate_memory` function.
 
 The valid configurations are presented as follows:
+
 ```
-  assert(size >= 2);
-  // TODO: check for valid alignment sizes! | July-21-2021 | Roland Sipos | rsipos@cern.ch
-
   if (intrinsic_allocator && alignment_size > 0) { // _mm allocator
-    records_ = static_cast<T*>(_mm_malloc(sizeof(T) * size, alignment_size));
+```
 
-  } else if (!intrinsic_allocator && alignment_size > 0) { // std aligned allocator
-    records_ = static_cast<T*>(std::aligned_alloc(alignment_size, sizeof(T) * size));
+```
+  if (!intrinsic_allocator && alignment_size > 0) { // std aligned allocator
+```
 
-  } else if (numa_aware && numa_node >= 0 && numa_node < 8) { // numa allocator from libnuma
+```
+  if (numa_aware && numa_node >= 0 && numa_node < 8) { // numa allocator from libnuma
 #ifdef WITH_LIBNUMA_SUPPORT
     records_ = static_cast<T*>(numa_alloc_onnode(sizeof(T) * size, numa_node));
 #else
     throw GenericConfigurationError(ERS_HERE,
                                     "NUMA allocation was requested but program was built without USE_LIBNUMA");
 #endif
-  } else if (!numa_aware && !intrinsic_allocator && alignment_size == 0) {
-    // Standard allocator
-    records_ = static_cast<T*>(std::malloc(sizeof(T) * size));
+```
 
+```
+  if (!numa_aware && !intrinsic_allocator && alignment_size == 0) { // unaligned allocation
+```
+
+```
   } else {
     // Let it fail, as expected combination might be invalid
     // records_ = static_cast<T*>(std::malloc(sizeof(T) * size_);
-  }
 ```
