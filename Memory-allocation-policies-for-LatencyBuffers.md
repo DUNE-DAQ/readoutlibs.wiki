@@ -23,6 +23,28 @@ For WIB2 superchunk an example is:
 
 ```691362 x 4096 = 499968 x 5664 = 2831818752 Bytes```
 
+An example script to calculate this for WIBEthernet:
+
+```
+n=1
+while n<10000000000:
+    if n%4096==0 and n%7200==0:
+        print n,'is multiple of 4096 and 7200'
+        capacity = n/7200
+        print capacity,' - capacity'
+        break
+    n+=1
+```
+
+Output:
+
+```
+921600 is multiple of 4096 and 7200
+128  - capacity
+```
+
+So the multiples, aka N x 128 of WIBEthernet frames will be a sufficient latency buffer capacity to be 4kB aligned.
+
 ### Unaligned allocator
 If the `alignment_size` is zero, the LBs are allocated with `std::malloc`.
 
