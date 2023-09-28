@@ -23,6 +23,7 @@ For WIB2 superchunk an example is:
 
 ```691362 x 4096 = 499968 x 5664 = 2831818752 Bytes```
 
+
 An example script to calculate this for WIBEthernet:
 
 ```
